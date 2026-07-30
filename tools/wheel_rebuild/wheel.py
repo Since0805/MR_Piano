@@ -96,11 +96,11 @@ BASE = np.array([230.0, 205.0, 162.0], np.float32)
 
 mottle = fbm((S, S), [(6, 0.5), (14, 0.8), (30, 0.6), (70, 0.4), (150, 0.25)], rng)
 mottle = ndimage.gaussian_filter(mottle, 2.5)
-shade = 0.935 + 0.088 * mottle
+shade = 0.972 + 0.034 * mottle
 
 fib1 = streaks((S, S), 18.0, 30.0, 1.0, rng)
 fib2 = streaks((S, S), -63.0, 38.0, 1.2, rng)
-fibre = 0.968 + 0.036 * (0.6 * fib1 + 0.4 * fib2)
+fibre = 0.980 + 0.024 * (0.6 * fib1 + 0.4 * fib2)
 
 # brown stains / foxing
 blob = fbm((S, S), [(4, 1.0), (9, 0.6), (20, 0.35)], rng)
@@ -108,20 +108,17 @@ stain_m = np.clip((blob - 0.66) / 0.34, 0, 1) ** 1.6
 spots = ndimage.gaussian_filter(rng.random((S, S)).astype(np.float32), 1.5)
 spots = np.clip((spots - 0.66) / 0.34, 0, 1) ** 3
 spots = ndimage.gaussian_filter(spots, 1.1)
-stain_amt = np.clip(0.13 * stain_m + 0.45 * spots, 0, 0.5)
+stain_amt = np.clip(0.045 * stain_m + 0.22 * spots, 0, 0.28)
 stain_col = np.array([0.99, 0.93, 0.82], np.float32)     # warm brown staining
 
 grain = ndimage.gaussian_filter(rng.random((S, S)).astype(np.float32), 0.65)
 grain_f = 0.984 + 0.032 * grain
 
-edge = np.clip((rr - R_RIM_IN * 0.66) / (R_RIM_IN * 0.34), 0, 1)
-vign = 1.0 - 0.13 * edge ** 2.0
-under_rim = np.clip(1.0 - np.abs(rr - (R_RIM_IN - 6)) / 80.0, 0, 1)
-vign *= 1.0 - 0.08 * under_rim ** 1.6
+vign = np.ones((S, S), np.float32)      # flat sheet, no edge darkening
 
 paper_l = paper.mean(2)
 band = paper_l / max(float(np.median(paper_l[rr < R_RIM_IN])), 1e-6)
-band = 1.0 + 0.25 * (np.clip(band, 0.78, 1.22) - 1.0)
+band = 1.0 + 0.10 * (np.clip(band, 0.85, 1.15) - 1.0)
 
 field = (shade * fibre * grain_f * vign * band)[..., None]
 parch = BASE[None, None, :] * field
@@ -129,7 +126,7 @@ parch = parch * (1 - stain_amt[..., None]) + parch * stain_col[None, None, :] * 
 
 # gentle warm/cool drift so the sheet is not one flat hue
 drift = fbm((S, S), [(3, 1.0), (7, 0.5)], rng)[..., None]
-parch *= 1.0 + (drift - 0.5) * np.array([0.02, 0.012, 0.035], np.float32)[None, None, :]
+parch *= 1.0 + (drift - 0.5) * np.array([0.010, 0.006, 0.016], np.float32)[None, None, :]
 
 # ------------------------------------------------- 5. re-ink (aged, sepia bias)
 ink = np.clip(1.0 - ratio.mean(2), 0, 1)
@@ -154,7 +151,7 @@ out = face * (1 - rim_m[..., None]) + rim_rgb * rim_m[..., None]
 
 # ------------------------------------------------- 7. outer edge + background
 bg = np.array([26.0, 24.0, 22.0], np.float32)
-out = out * (1.0 - 0.32 * np.clip((rr - (R_OUT - 14)) / 14.0, 0, 1))[..., None]
+out = out * (1.0 - 0.14 * np.clip((rr - (R_OUT - 6)) / 6.0, 0, 1))[..., None]
 out = out * disc_soft[..., None] + bg[None, None, :] * (1 - disc_soft[..., None])
 
 wheel = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))

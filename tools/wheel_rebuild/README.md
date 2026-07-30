@@ -29,9 +29,10 @@ python compose.py   # -> ui_final.png
    ink-free paper field, then redraws the twelve radial sector lines so they
    converge under the new medallion.
 2. Splits the sheet into paper field × local reflectance, replaces the smooth
-   glossy paper with a procedural aged-parchment field (mottling, fibre streaks,
-   foxing spots, brown stains, grain, edge darkening) and re-inks with a sepia
-   bias so the lettering reads as faded iron-gall ink.
+   glossy paper with a procedural aged-parchment field (fine mottling, fibre
+   streaks, faint foxing, grain) and re-inks with a sepia bias so the lettering
+   reads as faded iron-gall ink. The sheet is deliberately kept flat — no
+   vignette or edge staining — to match the scroll UI's own parchment.
 3. Tarnishes the outer gold band to antique gold with wear.
 4. Cuts the medallion out of `img2.png` (fitted circle: centre 218.1/221.0,
    r 130.1), rescales it to the wheel's badge radius and seats it with a
