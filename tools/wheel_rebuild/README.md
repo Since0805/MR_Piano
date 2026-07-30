@@ -20,6 +20,7 @@ pip install pillow numpy scipy
 python wheel.py     # -> wheel_new.png, wheel_parchment_2048.png
 python compose.py   # -> ui_final.png
 python palette.py   # -> ui_final_v2.png   (needs schema_src.jpeg, mark_src.jpeg)
+python page.py      # -> rot_aged.png, schema_ui_aged.png
 ```
 
 `palette.py` additionally needs:
@@ -28,6 +29,13 @@ python palette.py   # -> ui_final_v2.png   (needs schema_src.jpeg, mark_src.jpeg
 | --- | --- |
 | `schema_src.jpeg` | the 3 × 6 "Schema & Cadence Palette" design |
 | `mark_src.jpeg` | the coloured solmisation / roman-numeral / scale-degree buttons |
+
+`page.py` needs:
+
+| file | what it is |
+| --- | --- |
+| `rot.png` | the Rule of the Octave screen (white score sheet) |
+| `schema_ui.png` | the Schema Recognition screen (white score sheet) |
 
 ## What each step does
 
@@ -73,3 +81,13 @@ python palette.py   # -> ui_final_v2.png   (needs schema_src.jpeg, mark_src.jpeg
    fitted to the destination cell, and the text is pasted back at uniform scale
    so it is never stretched. Row bands are cleared with the grid's own
    parchment first, and every plate gets a contact shadow.
+
+`page.py`
+
+Turns the white score sheets on the other two screens into aged book pages.
+The paper texture is lifted from the scroll UI's own score sheet (the largest
+notation-free window it can find) and retiled at the target screen's scale, so
+the tone (235, 216, 188) matches by construction rather than by eye. The
+printed notation is re-inked in the same warm sepia as the scroll's staves,
+and each page gets faint edge shading plus a soft contact shadow so it sits on
+the parchment instead of being cut out of it.
