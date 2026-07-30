@@ -19,7 +19,15 @@ Place these three source images next to the scripts:
 pip install pillow numpy scipy
 python wheel.py     # -> wheel_new.png, wheel_parchment_2048.png
 python compose.py   # -> ui_final.png
+python palette.py   # -> ui_final_v2.png   (needs schema_src.jpeg, mark_src.jpeg)
 ```
+
+`palette.py` additionally needs:
+
+| file | what it is |
+| --- | --- |
+| `schema_src.jpeg` | the 3 × 6 "Schema & Cadence Palette" design |
+| `mark_src.jpeg` | the coloured solmisation / roman-numeral / scale-degree buttons |
 
 ## What each step does
 
@@ -48,3 +56,20 @@ python compose.py   # -> ui_final.png
    multiplicative ink ratio (background-normalised, so the parchment texture and
    the engraving halo survive), rescaled to the bass staff height, and the
    common-time sign is copied from the treble staff of system 1.
+
+`palette.py`
+
+1. Rebuilds the left panel's palette as a 3 × 6 "Schema & Cadence Palette".
+   Button plates are not pasted from the design mock-up — at the panel's size
+   its text would be ~6 px tall — they are regenerated from the UI's own button
+   profiles (a separable vertical/horizontal bevel model sampled from the
+   original Slur button, times the panel's damask), so fill, border, bevel,
+   drop shadow and texture match the scroll exactly. Labels are set in a
+   condensed bold serif at the same cap height as the rest of the UI, and the
+   slur curve and phrase bracket are lifted out of the old buttons as ink-alpha
+   patches and kept.
+2. Swaps the solmisation / roman-numeral / scale-degree rows for the coloured
+   buttons. Each source button's text is masked out, the bare plate is 9-slice
+   fitted to the destination cell, and the text is pasted back at uniform scale
+   so it is never stretched. Row bands are cleared with the grid's own
+   parchment first, and every plate gets a contact shadow.
