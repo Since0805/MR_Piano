@@ -1,0 +1,49 @@
+# Tonality wheel rebuild
+
+Regenerates the Partimento tonality wheel and re-composites it into the scroll UI
+concept art.
+
+## Inputs
+
+Place these three source images next to the scripts:
+
+| file | what it is |
+| --- | --- |
+| `img1.png` | 2048×2048 circle-of-fifths wheel, glossy cream paper, black/gold centre badge |
+| `img2.png` | 440×440 close-up of the bronze lyre medallion on aged parchment |
+| `img3.png` | 1672×941 full scroll UI concept (`PARTIMENTO — COTUMACCI NO.1`) |
+
+## Run
+
+```sh
+pip install pillow numpy scipy
+python wheel.py     # -> wheel_new.png, wheel_parchment_2048.png
+python compose.py   # -> ui_final.png
+```
+
+## What each step does
+
+`wheel.py`
+
+1. Clears the old centre badge (r < 305 px) and rebuilds that area from the
+   ink-free paper field, then redraws the twelve radial sector lines so they
+   converge under the new medallion.
+2. Splits the sheet into paper field × local reflectance, replaces the smooth
+   glossy paper with a procedural aged-parchment field (mottling, fibre streaks,
+   foxing spots, brown stains, grain, edge darkening) and re-inks with a sepia
+   bias so the lettering reads as faded iron-gall ink.
+3. Tarnishes the outer gold band to antique gold with wear.
+4. Cuts the medallion out of `img2.png` (fitted circle: centre 218.1/221.0,
+   r 130.1), rescales it to the wheel's badge radius and seats it with a
+   contact shadow. Output is 1400×1400.
+
+`compose.py`
+
+1. Wipes the old wheel's outer ring inside the panel, keeping the panel frame
+   and the "Tonality Wheel" / "Schema Palette" captions untouched.
+2. Tone-matches the new wheel to the scene and pastes it at centre
+   (263, 372), r 221.5, with a contact shadow.
+3. Completes the three bass staves: every treble bar line is copied as a
+   multiplicative ink ratio (background-normalised, so the parchment texture and
+   the engraving halo survive), rescaled to the bass staff height, and the
+   common-time sign is copied from the treble staff of system 1.
